@@ -13,6 +13,7 @@ import { agendaRouter }   from './routes/agenda';
 import { quadrasRouter }  from './routes/quadras';
 import { rankingRouter }  from './routes/ranking';
 import { paymentRouter }  from './routes/paymentRoutes';
+import { analisesRouter } from './routes/analises';
 
 const app  = express();
 const PORT = process.env.PORT ?? 3000;
@@ -46,6 +47,7 @@ app.use('/agenda',   agendaRouter);
 app.use('/quadras',  quadrasRouter);
 app.use('/ranking',  rankingRouter);
 app.use('/payment',  paymentRouter);
+app.use('/analises', analisesRouter);
 
 // ── Error handler global — responde 500 em vez de derrubar o servidor ──────
 app.use((err: unknown, req: express.Request, res: express.Response, _next: express.NextFunction) => {
